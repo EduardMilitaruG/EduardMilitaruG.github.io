@@ -66,7 +66,7 @@ const en = {
     items: {
       'agent-army': {
         category: 'AI agents',
-        desc: 'Local dashboard where a Chief of Staff agent plans my day and delegates to seven specialist agents (job search through an MCP job tracker, learning, interviews, LinkedIn, training, hobbies). Each one is a headless Claude Code process with its own rules, memory and tool allow list. Safety lives in configuration, not prompts: agents can draft, but never send, post, buy or push.',
+        desc: 'My personal team of AI agents. I talk to a Chief of Staff that plans my day and hands work to eight specialists: email triage, job search, interview practice, LinkedIn writing, learning, training and hobbies. They run on a schedule, even waking my PC from sleep, and each one is limited by configuration: they draft, but never send, post, buy or push. Covered by unit, API and end-to-end tests in CI.',
       },
       flipscout: {
         category: 'Full-stack · data',

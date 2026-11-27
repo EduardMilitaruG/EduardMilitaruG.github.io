@@ -68,7 +68,7 @@ const ro: Dict = {
     items: {
       'agent-army': {
         category: 'Agenți AI',
-        desc: 'Dashboard local în care un agent Chief of Staff îmi planifică ziua și delegă către șapte agenți specializați (căutare de joburi printr-un tracker MCP, învățare, interviuri, LinkedIn, antrenament, hobby-uri). Fiecare este un proces Claude Code fără interfață, cu propriile reguli, memorie și listă de unelte permise. Siguranța stă în configurație, nu în prompturi: agenții pot redacta, dar nu trimit, nu publică, nu cumpără și nu fac push.',
+        desc: 'Echipa mea personală de agenți AI. Vorbesc cu un Chief of Staff care îmi planifică ziua și împarte munca între opt specialiști: e-mail, căutare de joburi, interviuri, LinkedIn, învățare, antrenament și hobby-uri. Rulează după program, chiar trezind PC-ul din repaus, și fiecare e limitat prin configurație: pregătesc ciorne, dar nu trimit, nu publică, nu cumpără și nu urcă niciodată cod. Acoperit de teste unitare, de API și end-to-end în CI.',
       },
       flipscout: {
         category: 'Full-stack · date',

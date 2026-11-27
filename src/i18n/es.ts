@@ -68,7 +68,7 @@ const es: Dict = {
     items: {
       'agent-army': {
         category: 'Agentes de IA',
-        desc: 'Dashboard local donde un agente Chief of Staff planifica mi día y delega en siete agentes especialistas (búsqueda de empleo mediante un gestor MCP, aprendizaje, entrevistas, LinkedIn, entrenamiento, hobbies). Cada uno es un proceso de Claude Code sin interfaz con sus propias reglas, memoria y lista de herramientas permitidas. La seguridad está en la configuración, no en los prompts: los agentes redactan, pero nunca envían, publican, compran ni hacen push.',
+        desc: 'Mi equipo personal de agentes de IA. Hablo con un Chief of Staff que organiza mi día y reparte el trabajo entre ocho especialistas: correo, búsqueda de empleo, entrevistas, LinkedIn, aprendizaje, entrenamiento y hobbies. Funcionan con horario, incluso despertando el PC de la suspensión, y cada uno está limitado por configuración: preparan borradores, pero nunca envían, publican, compran ni suben código. Con tests unitarios, de API y end-to-end en CI.',
       },
       flipscout: {
         category: 'Full-stack · datos',

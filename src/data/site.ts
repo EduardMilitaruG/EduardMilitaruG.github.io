@@ -15,11 +15,11 @@ export type ProjectLink = { kind: 'github' | 'case' | 'demo'; href: string; inte
 export const PROJECTS = [
   {
     slug: 'agent-army',
-    title: 'Agent Army',
+    title: 'Orbit',
     image: agentArmy,
-    tags: ['Node.js', 'Claude Code', 'MCP', 'Playwright', 'PowerShell'],
-    links: [{ kind: 'github', href: 'https://github.com/EduardMilitaruG/agent-army' }] as ProjectLink[],
-    stat: { value: '8', label: 'agents' },
+    tags: ['Node.js', 'Claude Code', 'MCP', 'Playwright', 'Vitest'],
+    links: [{ kind: 'github', href: 'https://github.com/EduardMilitaruG/orbit' }] as ProjectLink[],
+    stat: { value: '9', label: 'agents' },
   },
   {
     slug: 'flipscout',
@@ -137,9 +137,9 @@ export const STACK: Record<'testing' | 'backend' | 'frontend' | 'languages' | 'd
     { name: 'GitHub Pages', where: 'This site' },
   ],
   ai: [
-    { name: 'Claude Code', where: 'Agent Army, daily pair programming' },
+    { name: 'Claude Code', where: 'Orbit, daily pair programming' },
     { name: 'Anthropic SDK', where: 'Dossier' },
-    { name: 'MCP servers', where: 'Dossier, Agent Army' },
+    { name: 'MCP servers', where: 'Dossier, Orbit' },
     { name: 'Ollama', where: 'Dossier (local models)' },
     { name: 'Telegram & Discord bots', where: 'archive-scout alerts' },
     { name: 'Web scraping', where: 'BeautifulSoup, Cheerio, curl_cffi' },
