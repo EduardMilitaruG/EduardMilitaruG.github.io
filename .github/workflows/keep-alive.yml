@@ -1,9 +1,10 @@
 name: Keep visitor log awake
 
-# Supabase pauses free projects after a week without activity. One read a few times a week keeps it up.
+# Supabase pauses free projects without "a few user requests each day" over a week.
+# Two reads a day keep it up until the Cloudflare Worker counter replaces Supabase.
 on:
   schedule:
-    - cron: '17 6 * * 1,4'
+    - cron: '17 6,18 * * *'
   workflow_dispatch:
 
 permissions: {}
