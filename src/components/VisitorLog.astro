@@ -3,8 +3,12 @@ import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
-const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+// Shared counter: the Cloudflare Worker when PUBLIC_LOG_API is set, else Supabase, else per-browser.
+const api = import.meta.env.PUBLIC_LOG_API ?? '';
+const supabaseUrl = api ? '' : import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const supabaseKey = api ? '' : import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+const backend = api ? 'Cloudflare' : supabaseUrl ? 'Supabase' : '';
+const liveLabel = `${d.log.live} · ${backend}`;
 ---
 
 <section class="band" id="log">
@@ -19,17 +23,18 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
       class="board reg dot-matrix"
       data-reveal
       data-log
+      data-api={api}
       data-url={supabaseUrl}
       data-key={supabaseKey}
       data-lang={lang}
-      data-msg-live={d.log.live}
+      data-msg-live={liveLabel}
       data-msg-offline={d.log.offline}
       data-msg-thanks={d.log.thanks}
       data-msg-limit={d.log.limit}
       data-msg-error={d.log.error}
     >
       <div class="board-head">
-        <span class="status" data-log-mode>{supabaseUrl ? d.log.live : d.log.offline}</span>
+        <span class="status" data-log-mode>{backend ? liveLabel : d.log.offline}</span>
         <span class="num">EM-LOG-01</span>
       </div>
       <div class="board-main">

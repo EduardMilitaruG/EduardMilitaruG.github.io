@@ -40,9 +40,26 @@ jobs:
             test-results/junit.xml
           retention-days: 14
 
+  worker:
+    name: Visitor log Worker (Vitest in workerd)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npx tsc -p .
+      - run: npm test
+
   build:
     name: Build site
-    needs: test
+    needs: [test, worker]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -54,7 +71,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Optional: enables the shared visitor log. The anon key is public by design (RLS protects the table).
+          # Optional shared visitor log: the Cloudflare Worker (worker/) wins when PUBLIC_LOG_API is set,
+          # else Supabase. The anon key is public by design (RLS protects the table).
+          PUBLIC_LOG_API: ${{ vars.PUBLIC_LOG_API }}
           PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
           PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3

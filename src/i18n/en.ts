@@ -162,7 +162,7 @@ const en = {
     button: 'Clock in',
     total: 'Total marks',
     yours: 'Your marks',
-    live: 'Live · Supabase',
+    live: 'Live',
     offline: 'Offline · counting in this browser only',
     thanks: 'Marked. Thanks for stopping by.',
     limit: 'That’s the max for today. Thanks!',

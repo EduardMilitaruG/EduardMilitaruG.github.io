@@ -16,8 +16,9 @@ grid, Barlow Condensed numbers, Share Tech Mono labels, one hot accent the visit
   off completely under `prefers-reduced-motion`.
 - **Tested like a product**: the runner in the hero replays the real suite in `tests/portfolio.spec.ts`,
   which CI runs on Chromium, Firefox, WebKit and a mobile viewport before every deploy.
-- **Visitor log**: optional shared counter on Supabase (REST, no SDK, row-level security); without
-  configuration it counts per browser.
+- **Visitor log**: optional shared counter served by a Cloudflare Worker + D1 (`worker/`, own Vitest
+  suite running in the Workers runtime); Supabase REST is the fallback. Without configuration it
+  counts per browser.
 
 ## Run it
 
@@ -28,6 +29,24 @@ npm test           # builds, serves the production build and runs Playwright
 ```
 
 ## Visitor log (optional)
+
+### Cloudflare Worker (preferred: free, never pauses)
+
+```bash
+cd worker
+npm ci
+npm test                                   # Vitest inside the Workers runtime, local D1
+npx wrangler login
+npx wrangler d1 create visitor-log         # paste the database_id into wrangler.jsonc
+npm run db:init                            # applies migrations/ to the remote D1
+npm run deploy                             # prints https://portfolio-visitor-log.<you>.workers.dev
+```
+
+Then add the repository **variable** `PUBLIC_LOG_API` with that URL and push to `main`.
+
+### Supabase (fallback)
+
+Supabase pauses free projects that see too little traffic, which is why the Worker replaced it.
 
 1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
 2. In the GitHub repo, add the repository **variables** `PUBLIC_SUPABASE_URL` and

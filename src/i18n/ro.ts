@@ -164,7 +164,7 @@ const ro: Dict = {
     button: 'Pontează',
     total: 'Semne totale',
     yours: 'Semnele tale',
-    live: 'Live · Supabase',
+    live: 'Live',
     offline: 'Offline · numără doar în acest browser',
     thanks: 'Gata. Mulțumesc că ai trecut pe aici.',
     limit: 'Atât pentru azi. Mulțumesc!',

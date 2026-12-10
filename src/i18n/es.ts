@@ -164,7 +164,7 @@ const es: Dict = {
     button: 'Fichar',
     total: 'Marcas totales',
     yours: 'Tus marcas',
-    live: 'En vivo · Supabase',
+    live: 'En vivo',
     offline: 'Sin conexión · cuenta solo en este navegador',
     thanks: 'Marcado. Gracias por pasarte.',
     limit: 'Ese es el máximo por hoy. ¡Gracias!',

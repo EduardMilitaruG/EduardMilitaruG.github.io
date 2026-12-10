@@ -18,7 +18,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { PUBLIC_SUPABASE_URL: '', PUBLIC_SUPABASE_ANON_KEY: '' },
+    env: { PUBLIC_LOG_API: '', PUBLIC_SUPABASE_URL: '', PUBLIC_SUPABASE_ANON_KEY: '' },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

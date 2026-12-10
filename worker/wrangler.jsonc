@@ -1,0 +1,21 @@
+{
+  // Visitor log API for eduardmilitarug.github.io. Free plan: Workers + D1 never pause.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-visitor-log",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "visitor-log",
+      // Filled in by `wrangler d1 create visitor-log` (see README). Not a secret.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Browsers on other sites get no CORS header, so they cannot read or add marks.
+    "ALLOWED_ORIGINS": "https://eduardmilitarug.github.io,http://localhost:5182,http://localhost:4322"
+  }
+}
